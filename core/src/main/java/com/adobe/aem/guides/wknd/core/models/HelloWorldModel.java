@@ -30,6 +30,8 @@ import org.apache.sling.models.annotations.injectorspecific.ValueMapValue;
 import com.day.cq.wcm.api.Page;
 import com.day.cq.wcm.api.PageManager;
 
+import lombok.Getter;
+
 import java.util.Optional;
 
 @Model(adaptables = Resource.class)
@@ -44,6 +46,7 @@ public class HelloWorldModel {
     @SlingObject
     private ResourceResolver resourceResolver;
 
+    @Getter 
     private String message;
 
     @PostConstruct
@@ -57,9 +60,4 @@ public class HelloWorldModel {
             + "Resource type is: " + resourceType + "\n"
             + "Current page is:  " + currentPagePath + "\n";
     }
-
-    public String getMessage() {
-        return message;
-    }
-
 }

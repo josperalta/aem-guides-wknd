@@ -30,6 +30,8 @@ import org.apache.sling.models.annotations.injectorspecific.Self;
 import com.adobe.aem.guides.wknd.core.models.SocialImage;
 import com.day.cq.wcm.api.Page;
 
+import lombok.Getter;
+
 @Model(
         adaptables = SlingHttpServletRequest.class,
         adapters = SocialImage.class,
@@ -56,7 +58,9 @@ public class SocialImageImpl implements SocialImage {
     @ScriptVariable
     private Page currentPage;
 
+    @Getter 
     private String url;
+    @Getter 
     private String alternateText;
 
     @PostConstruct
@@ -183,16 +187,6 @@ public class SocialImageImpl implements SocialImage {
         absoluteUrl.append(mappedPath);
 
         return absoluteUrl.toString();
-    }
-
-    @Override
-    public String getUrl() {
-        return url;
-    }
-
-    @Override
-    public String getAlternateText() {
-        return alternateText;
     }
 
     @Override

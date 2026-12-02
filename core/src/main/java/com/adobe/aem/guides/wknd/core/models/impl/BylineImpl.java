@@ -35,6 +35,9 @@ import org.slf4j.LoggerFactory;
 
 import com.day.cq.wcm.api.Page;
 import com.day.cq.wcm.api.components.ComponentContext;
+
+import lombok.Getter;
+
 import com.adobe.aem.guides.wknd.core.models.Byline;
 import com.adobe.cq.wcm.core.components.models.Image;
 
@@ -59,7 +62,7 @@ public class BylineImpl implements Byline {
     @ScriptVariable
     protected ComponentContext componentContext;
 
-    @ValueMapValue
+    @ValueMapValue @Getter 
     private String name;
 
     @ValueMapValue
@@ -73,11 +76,6 @@ public class BylineImpl implements Byline {
     @PostConstruct
     private void init() {
         image = modelFactory.getModelFromWrappedRequest(request, request.getResource(), Image.class);
-    }
-
-    @Override
-    public String getName() {
-        return name;
     }
 
     @Override

@@ -12,7 +12,7 @@
       </sly>
       <sly data-sly-test="${!editMode}">
         <sly data-sly-use.rteVal="${'com.adobe.aem.guides.wknd.core.sightly.ResourceValueExists' @ node='footer-text'}">
-          <sly data-sly-test="${rteVal.rteValue}">
+          <sly data-sly-test="${rteVal.value}">
             <sly data-sly-resource="${'footer-text' @ resourceType='global/components/rte-components/text-body'}"></sly>
           </sly>
         </sly>
